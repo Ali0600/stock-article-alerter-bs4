@@ -30,7 +30,7 @@ This is a serverless Python script that scrapes the latest article from a websit
 
 ### Deployment
 
-0. Currently, it is not meant to be setup by others.
+0. Currently, it is not meant to be setup by others as it works by a specific URL only.
 1. Set the environment variables in your AWS Lambda configuration
 2. Package the script with its dependencies into a deployment zip
 3. Configure a trigger (e.g. EventBridge/CloudWatch scheduled rule) to run the Lambda on your desired schedule

@@ -6,7 +6,8 @@ from bs4 import BeautifulSoup
 
 
 KEYWORD = os.environ['KEYWORD']  
-URL = 'N/A' # Hidden for privacy reasons
+URL = os.environ['URL']
+URL_SHORT = os.environ['URL_SHORT']
 
 EMAIL_PASSWORD = os.environ['EMAIL_PASSWORD']
 EMAIL_FROM = os.environ['EMAIL_FROM']
@@ -33,7 +34,7 @@ def lambda_handler(event=None, context=None):
         elements = soup.select('div[data-testid^="post-item-"] h4 a')
 
         link = elements[0].get('href')
-        link = "URL" + link # Hidden for privacy reasons
+        link = URL_SHORT + link
         print("Link: " + str(link))
         title = elements[0].get_text().strip()
         print("Title: " + str(title))
