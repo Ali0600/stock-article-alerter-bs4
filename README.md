@@ -34,9 +34,3 @@ This is a serverless Python script. It scrapes the newest article from a website
 1. Set the environment variables in your AWS Lambda configuration
 2. Package the script and its dependencies into a deployment zip
 3. Add a trigger (for example an EventBridge/CloudWatch scheduled rule) to run the Lambda on the schedule you want
-
-## Experience Gained
-
-- Shipped a serverless scraper on AWS Lambda with 0 servers to maintain: 1 Python file, 2 dependencies (`requests`, `beautifulsoup4`), triggered on a schedule by EventBridge.
-- Sent alerts over Gmail SMTP with SSL on port 465 through 2 email paths — a keyword-match alert and an error alert when the scrape fails — so a broken page is never silent.
-- Kept all 6 settings (the keyword, 2 URL parts and 3 email values) in Lambda environment variables, with no secrets in the code.
